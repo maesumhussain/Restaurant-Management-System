@@ -1,0 +1,263 @@
+body {
+    margin: 0;
+    font-family: 'Bungee', cursive;
+    background: url('../../../images/seamless-pattern-1.jpg');
+    background-size: 800px;
+    background-repeat: repeat;
+    background-position: center;
+}
+
+header {
+    background-color: rgb(255, 159, 28);
+    padding: 20px 0;
+    border-bottom: 2px solid black;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 36px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.dot {
+    margin: 0 10px;
+    color: white;
+}
+
+.header-middle {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    transition: transform 0.2s;
+    padding: 5px 10px;
+}
+
+.header-middle:hover {
+    transform: scale(1.1);
+}
+
+.top-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-back {
+    background-color: #ffffff;
+    color: #000000;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: transform 0.2s, background-color 0.2s;
+    border: 2px solid black;
+}
+
+.btn-back:hover {
+    transform: scale(1.05);
+    background-color: #e6e6e6;
+}
+
+.tracking-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: rgb(250, 229, 149);
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.tracking-container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: rgb(51, 51, 51);
+}
+
+.order-details, .order-items, .order-status-tracker {
+    background-color: rgb(255, 255, 255);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.order-details h2, .order-items h2, .order-status-tracker h2 {
+    color: rgb(255, 159, 28);
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid rgb(240, 194, 123);
+    padding-bottom: 10px;
+}
+
+.order-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.order-info p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.order-info span {
+    font-weight: bold;
+    color: rgb(51, 51, 51);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid rgb(240, 194, 123);
+}
+
+table th {
+    background-color: rgb(240, 194, 123);
+    color: rgb(51, 51, 51);
+}
+
+.total {
+    text-align: right;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+    color: rgb(51, 51, 51);
+}
+
+.status-timeline {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    position: relative;
+}
+
+.status-timeline::before {
+    content: '';
+    position: absolute;
+    top: 35px;
+    left: 40px;
+    right: 40px;
+    height: 4px;
+    background-color: #e0e0e0;
+    z-index: 1;
+}
+
+.status-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    width: 80px;
+}
+
+.status-icon {
+    width: 70px;
+    height: 70px;
+    background-color: #e0e0e0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.status-icon i {
+    font-size: 30px;
+    color: white;
+}
+
+.status-step p {
+    text-align: center;
+    font-size: 14px;
+    margin: 0;
+    color: #666;
+}
+
+.status-step.active .status-icon {
+    background-color: rgb(255, 159, 28);
+    box-shadow: 0 0 10px rgba(255, 159, 28, 0.5);
+}
+
+.status-step.active p {
+    color: rgb(51, 51, 51);
+    font-weight: bold;
+}
+
+.status-step.completed .status-icon {
+    background-color: rgb(6, 214, 160);
+    box-shadow: 0 0 10px rgba(6, 214, 160, 0.5);
+}
+
+.status-step.completed p {
+    color: rgb(6, 214, 160);
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .tracking-container {
+        padding: 20px;
+        margin: 20px;
+    }
+    
+    .order-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .status-timeline {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+    
+    .status-timeline::before {
+        top: 35px;
+        bottom: 35px;
+        left: 35px;
+        right: auto;
+        width: 4px;
+        height: auto;
+    }
+    
+    .status-step {
+        flex-direction: row;
+        width: 100%;
+        gap: 20px;
+    }
+    
+    .status-step p {
+        margin: 0;
+    }
+} 

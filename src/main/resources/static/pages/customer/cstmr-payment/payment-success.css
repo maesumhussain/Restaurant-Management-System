@@ -1,0 +1,211 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: url('/images/seamless-pattern-1.jpg') repeat center center;
+    background-size: 800px;
+    background-color: antiquewhite;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Success Container */
+.success-wrapper {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    padding: 40px;
+    max-width: 550px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.success-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(90deg, #ff9f1c, #ffbf69);
+}
+
+/* Tick Circle */
+.tick-circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    width: 80px;
+    height: 80px;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 40px;
+    border-radius: 50%;
+    box-shadow: 0 10px 20px rgba(76, 175, 80, 0.2);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 10px 20px rgba(76, 175, 80, 0.2);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 15px 25px rgba(76, 175, 80, 0.4);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 10px 20px rgba(76, 175, 80, 0.2);
+    }
+}
+
+/* Titles and Text */
+.success-title {
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+/* Receipt Box */
+.receipt-box {
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.receipt-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.receipt-row span {
+    color: #666;
+}
+
+.receipt-row strong {
+    color: #333;
+    font-weight: 600;
+}
+
+.success-status {
+    color: #4CAF50;
+}
+
+/* Order ID */
+.receipt-order-id {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #999;
+}
+
+.receipt-order-id strong {
+    font-family: monospace;
+    letter-spacing: 1px;
+    color: #666;
+}
+
+/* Button Styles */
+.btn-home {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: #ff9f1c;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 159, 28, 0.3);
+}
+
+.btn-home:hover {
+    background-color: #e68b00;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 159, 28, 0.4);
+}
+
+.btn-home:active {
+    transform: translateY(0);
+}
+
+/* Print Receipt Button */
+.btn-print {
+    margin-top: 15px;
+    display: inline-block;
+    color: #666;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-print i {
+    margin-right: 5px;
+}
+
+.btn-print:hover {
+    color: #333;
+    text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.success-wrapper {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Responsive Styles */
+@media (max-width: 576px) {
+    .success-wrapper {
+        padding: 30px 20px;
+    }
+    
+    .success-title {
+        font-size: 24px;
+    }
+    
+    .tick-circle {
+        width: 70px;
+        height: 70px;
+        font-size: 35px;
+    }
+}

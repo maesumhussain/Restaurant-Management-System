@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Successful - Oaxaca</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="payment-success.css">
+  <script src="../../../js/fetch-utils.js"></script>
+</head>
+
+<body>
+  <div class="success-wrapper">
+    <!-- Tick Circle -->
+    <div class="tick-circle">
+      <i class="fas fa-check"></i>
+    </div>
+    
+    <h1 class="success-title">Payment Successful!</h1>
+    <p class="subtitle">Thank you for your order. Your payment has been processed and your meal will be prepared shortly.</p>
+
+    <div class="receipt-order-id">
+      Order #<strong id="receipt-orderid">-</strong>
+    </div>
+
+    <!-- Receipt Box -->
+    <div class="receipt-box">
+      <div class="receipt-row">
+        <span>Status</span>
+        <strong class="success-status"><i class="fas fa-check-circle"></i> Completed</strong>
+      </div>
+      <div class="receipt-row">
+        <span>Date</span>
+        <strong id="receipt-date">-</strong>
+      </div>
+      <div class="receipt-row">
+        <span>Table</span>
+        <strong id="receipt-table">-</strong>
+      </div>
+      <div class="receipt-row">
+        <span>Customer</span>
+        <strong id="receipt-name">-</strong>
+      </div>
+      <div class="receipt-row">
+        <span>Payment Method</span>
+        <strong>Credit Card (...1234)</strong>
+      </div>
+      <div class="receipt-row">
+        <span>Total</span>
+        <strong id="receipt-total">-</strong>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <a href="../cstmr-menu/111-cstmr-menu.html" class="btn-home">Return to Menu</a>
+    <br>
+    <a href="#" class="btn-print" onclick="window.print()">
+      <i class="fas fa-print"></i> Print Receipt
+    </a>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const rawData = localStorage.getItem('orderData');
+      if (rawData) {
+        const data = JSON.parse(rawData);
+
+        document.getElementById('receipt-orderid').textContent = data.orderId || "-";
+        document.getElementById('receipt-table').textContent = data.table;
+        document.getElementById('receipt-total').textContent = data.total;
+        document.getElementById('receipt-name').textContent = data.name || "Guest";
+
+        // Format the date nicely
+        const orderDate = data.date ? new Date(data.date) : new Date();
+        const formatted = orderDate.toLocaleString('en-UK', { 
+          dateStyle: 'medium', 
+          timeStyle: 'short' 
+        });
+        document.getElementById('receipt-date').textContent = formatted;
+        
+        // Clear sessionStorage as we're done with the order
+        sessionStorage.removeItem("currentOrderId");
+        sessionStorage.removeItem("tableNumber");
+        sessionStorage.removeItem("orderTotal");
+      }
+    });
+  </script>
+</body>
+</html>
+

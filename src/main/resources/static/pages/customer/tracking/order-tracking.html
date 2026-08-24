@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>11010 - Order Tracking</title>
+    <link rel="stylesheet" href="order-tracking.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+    <script src="/js/fetch-utils.js"></script>
+    <script defer src="order-tracking.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="logo" href="../cstmr-frntpge/111-cstmr-frntpge.html">OAXACA</a>
+            <ul>
+                <li><a class="header-middle" id="menu" href="../cstmr-menu/111-cstmr-menu.html">Menu</a></li>
+                <li class="dot">•</li>
+                <li><a class="header-middle" href="../cstmr-frntpge/111-cstmr-frntpge.html#contact" id="contact-link">Contact</a></li>
+                <li class="dot">•</li>
+                <li><a class="header-middle" href="../cstmr-frntpge/111-cstmr-frntpge.html#dotw" id="dotw-link">DOTW</a></li>
+                <li class="dot">•</li>
+                <li><a class="header-middle" href="../cstmr-review/cstmr-review.html">Review</a></li>
+            </ul>
+            <div class="top-buttons">
+                <a class="btn-back" href="../cstmr-menu/111-cstmr-menu.html">Back to Menu</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="tracking-container">
+        <h1>Order Tracking</h1>
+        
+        <div class="order-details">
+            <h2>Your Order Details</h2>
+            <div class="order-info">
+                <p>Order ID: <span id="order-id"></span></p>
+                <p>Table Number: <span id="table-number"></span></p>
+                <p>Order Time: <span id="order-time"></span></p>
+                <p>Status: <span id="order-status"></span></p>
+                <p>Payment Status: <span id="payment-status"></span></p>
+            </div>
+        </div>
+
+        <div class="order-items">
+            <h2>Ordered Items</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody id="order-items-list">
+                    <!-- Order items will be loaded here -->
+                </tbody>
+            </table>
+            <p class="total">Total: £<span id="order-total">0.00</span></p>
+        </div>
+
+        <div class="order-status-tracker">
+            <h2>Order Progress</h2>
+            <div class="status-timeline">
+                <div class="status-step" id="status-pending">
+                    <div class="status-icon"><i class="fas fa-clock"></i></div>
+                    <p>Pending</p>
+                </div>
+                <div class="status-step" id="status-confirmed">
+                    <div class="status-icon"><i class="fas fa-check"></i></div>
+                    <p>Confirmed</p>
+                </div>
+                <div class="status-step" id="status-preparing">
+                    <div class="status-icon"><i class="fas fa-utensils"></i></div>
+                    <p>Preparing</p>
+                </div>
+                <div class="status-step" id="status-ready">
+                    <div class="status-icon"><i class="fas fa-check-circle"></i></div>
+                    <p>Ready</p>
+                </div>
+                <div class="status-step" id="status-delivered">
+                    <div class="status-icon"><i class="fas fa-hand-holding"></i></div>
+                    <p>Delivered</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

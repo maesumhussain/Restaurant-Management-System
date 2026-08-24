@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Order Tracking Page</title>
+	<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cstmr-orderTracking.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <script src="cstmr-orderTracking.js"></script>
+</head>
+<body>
+    <header>
+        <h1>OAXACA</h1>
+        <div class="paymentPage" style="display:none;">
+            <a href="../../../cstmr-menu/cstmr-chkout/cstmr-payment/cstmr-payment.html" class ="navbutton">Pay for Order</a>
+        </div>
+    </header>
+    <main>
+       <body>
+            <div class="order_tracking_phases">
+                <h2>ORDER STATUS</h2><br><br><br><br>
+                <div class="scrolling_phases">
+                    <div id="moving_bar"></div>
+                </div>
+                <div class="tracking_phases">
+                    <div id="confirmed">
+                        <p onclick="move_bar(1)">Order Confirmed</p>
+                        <i class="fa fa-check-square" style="font-size:48px;"></i>
+                    </div>
+                    <div id="cooking">
+                        <p onclick="move_bar(2)">In Progress</p>
+                        <i class="fa fa-spinner fa-spin" style="font-size:48px"></i>
+                    </div>
+                    <div id="ready">
+                        <p onclick="move_bar(3)">Order Ready</p>
+                        <i class="fa fa-cutlery" style="font-size:48px;"></i>
+                    </div>
+                    <div id="paid">
+                        <p onclick="move_bar(4)">Paid </p>
+                        <i class="fa fa-check-square" style="font-size:48px;"></i>
+                    </div>
+                </div>
+            </div>
+        </body>
+    </main>
+</body>
+</html>
+
