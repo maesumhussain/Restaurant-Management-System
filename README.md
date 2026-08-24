@@ -14,6 +14,14 @@ Restaurant staff are provided with role-specific functionality for managing orde
 
 The backend is implemented using a layered **Spring Boot** architecture, separating controllers, services, repositories, domain models, DTOs, security, and exception handling. Data is persisted using **SQLite** through Spring Data JPA and Hibernate.
 
+## 🎥 Project Demo
+
+Watch a demonstration of the Restaurant Management System, showcasing the application's customer and staff workflows:
+
+[![Watch the Restaurant Management System Demo](https://img.youtube.com/vi/dvH_a4BPw-Y/maxresdefault.jpg)](https://www.youtube.com/watch?v=dvH_a4BPw-Y)
+
+**Click the image above to watch the full demonstration on YouTube.**
+
 ## Key Features
 
 ### Customer Features
